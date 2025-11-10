@@ -89,7 +89,11 @@ async def get_biorxiv_metadata(doi: str) -> Dict[str, Any]:
     except Exception as e:
         return {"error": f"An error occurred while fetching metadata: {str(e)}"}
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the bioRxiv MCP server."""
     logging.info("Starting bioRxiv MCP server")
     # Initialize and run the server
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
